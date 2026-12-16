@@ -40,6 +40,26 @@
     footer{margin-top:30px;background:#183153;color:white;border-radius:38px 38px 0 0;padding:42px 20px 24px}footer .container{text-align:center}footer strong{font-size:24px}footer p{color:#c9d8e6}.confetti{position:fixed;z-index:150;width:12px;height:18px;pointer-events:none;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
     @media(max-width:900px){.nav-links a{display:none}.hero{grid-template-columns:1fr;text-align:center;padding-top:45px}.hero p{margin-inline:auto}.hero-actions{justify-content:center}.hero-art{min-height:430px}.cards{grid-template-columns:repeat(2,1fr)}.game-panel,.water-area,.family-banner{grid-template-columns:1fr}.water-area{text-align:center}}
     @media(max-width:620px){.container{width:calc(100% - 20px)}.topbar{top:6px}.brand span:last-child{display:none}.school-welcome{grid-template-columns:1fr;text-align:center;padding-top:24px}.school-welcome img{max-height:360px}.school-welcome h2{margin-top:4px}.hero{min-height:auto;padding-bottom:30px}h1{letter-spacing:-1px}.hero-art{min-height:390px;transform:scale(.88);margin:-20px}.progress-strip{grid-template-columns:repeat(2,1fr);margin-bottom:55px}.stat:nth-child(2){border-left:0}.cards{grid-template-columns:1fr}.card{min-height:250px}.section-head{display:block}.section-desc{margin-top:12px}.game-panel{padding:14px}.game-box{min-height:320px}.track{height:250px}.bottle{height:340px;width:190px}.family-drawing{font-size:55px}}
+    .competition{position:relative;overflow:hidden;border:8px solid white;border-radius:38px;background:#77d2ef;box-shadow:var(--shadow)}
+    .competition-top{position:absolute;z-index:4;top:16px;right:16px;left:16px;display:flex;align-items:center;justify-content:space-between;color:white;font-weight:900;text-shadow:0 2px 8px rgba(24,49,83,.18)}
+    .live-badge{background:#ff5d55;padding:7px 12px;border-radius:999px;font-size:14px}.live-badge:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:white;margin-left:7px;animation:livePulse 1s infinite}@keyframes livePulse{50%{opacity:.35}}
+    .contestant-count{background:rgba(24,49,83,.58);padding:7px 12px;border-radius:999px;font-size:14px}
+    .video-stage{position:relative;height:390px;overflow:hidden;background:linear-gradient(#70cff0 0 58%,#9bdc78 58% 68%,#c98850 68% 100%)}
+    .video-stage:before{content:"";position:absolute;width:120%;height:90px;right:-10%;bottom:31%;background:repeating-linear-gradient(90deg,#fff 0 42px,#ff6d63 42px 84px);transform:rotate(-2deg);opacity:.95}
+    .video-stage:after{content:"☁️  ☁️  ☁️";position:absolute;top:42px;right:28px;left:28px;color:white;font-size:38px;letter-spacing:25px;opacity:.75}
+    .round-title{position:absolute;z-index:5;right:24px;top:74px;background:rgba(255,255,255,.94);color:var(--ink);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow)}
+    .round-title strong{display:block;font-size:22px}.round-title span{display:block;margin-top:3px;color:#697991;font-size:14px}
+    .contestant{position:absolute;z-index:3;right:12%;bottom:50px;font-size:86px;transform-origin:50% 100%;filter:drop-shadow(0 10px 6px rgba(74,97,44,.18));transition:right .55s linear}
+    .contestant.running{animation:running .42s ease-in-out infinite alternate}@keyframes running{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-8px)}}
+    .contestant.jumping{animation:jump .7s ease-in-out}@keyframes jump{50%{transform:translateY(-125px) rotate(-8deg)}}
+    .contestant.balancing{animation:balance .8s ease-in-out infinite alternate}@keyframes balance{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+    .obstacle{position:absolute;z-index:2;bottom:73px;left:18%;font-size:65px}.finish-line{position:absolute;z-index:2;right:auto;left:7%;bottom:40px;width:12px;height:145px;background:repeating-linear-gradient(0deg,#183153 0 18px,#fff 18px 36px);border-radius:3px}
+    .competition-controls{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:18px 20px;background:white}
+    .round-progress{height:14px;border-radius:999px;background:#edf3f7;overflow:hidden}.round-progress div{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#60c689,#ffd166,#ff7a59);transition:width .35s}
+    .competition-action{min-width:170px}.competition-action:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .competition-result{display:none;position:absolute;z-index:10;inset:0;place-items:center;text-align:center;color:white;background:rgba(24,49,83,.82);backdrop-filter:blur(6px)}
+    .competition-result.show{display:grid}.competition-result div{padding:24px}.competition-result strong{display:block;font-size:54px}.competition-result p{font-size:20px;margin:8px 0 18px}
+    @media(max-width:620px){.video-stage{height:330px}.contestant{font-size:66px}.round-title{right:14px;top:65px}.competition-controls{grid-template-columns:1fr}.competition-action{width:100%}.obstacle{font-size:48px}.finish-line{height:120px}}
   </style>
 </head>
 <body>
@@ -54,7 +74,26 @@
     <section class="section container" id="water"><div class="water-area"><div class="bottle" aria-label="زجاجة ماء"><div class="water" id="waterFill"></div><div class="bottle-label" id="waterLabel">0 أكواب</div></div><div class="water-tools"><div class="section-kicker">المحور الرابع</div><h2>الماء سر الحياة 💧</h2><p>عندما نشرب الماء نشعر بالنشاط ونحافظ على صحة أجسامنا وأدمغتنا.</p><div class="cups" id="cups"></div><button class="btn btn-primary" id="addCup">اشرب كأسًا 💧</button><button class="btn btn-secondary" id="resetWater" style="margin-right:8px">إعادة</button></div></div></section>
     <section class="section container" id="health" style="padding-top:80px"><div class="section-head"><div><div class="section-kicker">المحور الخامس والسادس</div><h2>نحن نعتني بأنفسنا 🦷</h2></div><p class="section-desc">غسل اليدين، نظافة الأسنان، النوم الكافي، والفحص المنتظم تساعدنا على البقاء أصحاء.</p></div><div class="cards" id="healthCards"></div></section>
     <section class="section container" id="family"><div class="family-banner"><div><div class="section-kicker">معًا أقوى</div><h2>تحدّي الأسرة النشطة 👨‍👩‍👧‍👦</h2><p>شارِك عائلتك نشاطًا اليوم: امشوا معًا، اصنعوا وجبة ملونة، نظفوا أسنانكم معًا، واحتفلوا بالخطوات الصغيرة.</p><button class="btn btn-primary" id="familyBtn">اختر تحدّي أسرتي 🎉</button></div><div class="family-drawing"><span>👩</span><span>🧒</span><span>👨</span></div></div></section>
-    <section class="section container" id="play"><div class="game-panel"><div class="game-info"><div class="section-kicker" style="color:#ffd166">لعبة الحركة</div><h2>نوصل البطل للنجمة!</h2><p>اضغط على زر الخطوات وانظر كيف تتقدم. حاول الوصول إلى النهاية لفتح نجمة جديدة.</p><div class="step-count">خطواتك: <span id="steps">0</span> / 10</div></div><div class="game-box"><div class="track"><div class="runner" id="runner">🏃</div><div class="finish">⭐</div></div><div class="game-controls"><button class="btn btn-primary" id="stepBtn">خطوة واحدة 👟</button></div></div></div></section>
+    <section class="section container" id="play">
+      <div class="section-head">
+        <div><div class="section-kicker">مسابقة الحركة على الهواء</div><h2>تحدي الجري والقفز والتوازن! 🏆</h2></div>
+        <p class="section-desc">ثلاث جولات ممتعة يشاهدها الجميع. اتبع الجولة، اضغط بزمن مناسب، وساعد البطل للوصول إلى خط النهاية.</p>
+      </div>
+      <div class="competition">
+        <div class="competition-top"><span class="live-badge">مباشر</span><span class="contestant-count">الجولة <b id="roundNumber">1</b> من 3</span></div>
+        <div class="video-stage">
+          <div class="round-title"><strong id="roundTitle">سباق الجري</strong><span id="roundHint">اضغط انطلق بسرعة!</span></div>
+          <div class="contestant" id="contestant">🏃</div>
+          <div class="obstacle" id="obstacle">⭐</div>
+          <div class="finish-line"></div>
+          <div class="competition-result" id="competitionResult"><div><strong id="resultIcon">🏆</strong><p id="resultText">نهاية رائعة!</p><button class="btn btn-primary" id="restartCompetition">المنافسة مرة أخرى</button></div></div>
+        </div>
+        <div class="competition-controls">
+          <div><div class="round-progress"><div id="roundProgress"></div></div></div>
+          <button class="btn btn-primary competition-action" id="competitionAction">ابدأ المسابقة ▶</button>
+        </div>
+      </div>
+    </section>
   </main>
   <footer><div class="container"><strong>خطوة صغيرة كل يوم تصنع طفلًا أقوى 🌟</strong><p>مبادرة لتنمية الوعي بالحركة والتغذية والماء والصحة</p><p style="margin-bottom:0;font-weight:800">Designed by Mohab</p></div></footer>
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-head"><div class="modal-icon" id="modalIcon"></div><button class="close" id="closeModal" aria-label="إغلاق">✕</button></div><h2 id="modalTitle"></h2><div class="lesson" id="modalLesson"></div><div class="quiz" id="quiz"></div></div></div>
@@ -106,7 +145,30 @@
     function updateWater(){cupCount=Math.max(0,Math.min(8,cupCount));document.querySelectorAll(".cup").forEach((cup,i)=>cup.classList.toggle("active",i<cupCount));document.getElementById("waterFill").style.height=(cupCount*12.5)+"%";document.getElementById("waterLabel").textContent=cupCount+" أكواب";localStorage.setItem("kidCups",cupCount);if(cupCount===8){celebrate();speak("رائع! أكملت أكواب الماء لليوم")}}
     document.querySelectorAll(".cup").forEach((cup,i)=>cup.onclick=()=>{cupCount=i+1;updateWater()});document.getElementById("addCup").onclick=()=>{cupCount++;updateWater()};document.getElementById("resetWater").onclick=()=>{cupCount=0;updateWater()};
     updateWater();
-    let steps=Number(localStorage.getItem("kidSteps")||0);let raceAwarded=localStorage.getItem("raceAwarded")==="true";document.getElementById("steps").textContent=steps;document.getElementById("runner").style.right=(8+steps*8)+"%";document.getElementById("stepBtn").onclick=()=>{steps=Math.min(10,steps+1);document.getElementById("steps").textContent=steps;document.getElementById("runner").style.right=(8+steps*8)+"%";localStorage.setItem("kidSteps",steps);if(steps===10&&!raceAwarded){raceAwarded=true;localStorage.setItem("raceAwarded","true");stars++;document.getElementById("starCount").textContent=stars;localStorage.setItem("kidStars",stars);celebrate();speak("مذهل! وصلت إلى النجمة")}};
+    const competitionRounds=[
+      {title:"سباق الجري",hint:"اضغط انطلق بسرعة!",action:"انطلق! 🏃",character:"🏃",className:"running",obstacle:"⭐",points:20},
+      {title:"تحدي القفز",hint:"اقفز فوق القفاف!",action:"اقفز عالياً! 🦘",character:"🤸",className:"jumping",obstacle:"🧱",points:20},
+      {title:"مسار التوازن",hint:"حافظ على الاستقامة!",action:"ثبّت توازنك! ⚖️",character:"🤸",className:"balancing",obstacle:"🌿",points:20}
+    ];
+    let competitionRound=0,competitionProgress=0,competitionActive=false,competitionAwarded=false;
+    const contestant=document.getElementById("contestant"),roundTitle=document.getElementById("roundTitle"),roundHint=document.getElementById("roundHint"),roundNumber=document.getElementById("roundNumber"),roundProgress=document.getElementById("roundProgress"),competitionAction=document.getElementById("competitionAction"),obstacle=document.getElementById("obstacle");
+    function resetRoundView(){const round=competitionRounds[competitionRound];roundTitle.textContent=round.title;roundHint.textContent=round.hint;roundNumber.textContent=competitionRound+1;contestant.textContent=round.character;obstacle.textContent=round.obstacle;contestant.className="contestant";contestant.style.right="12%";roundProgress.style.width="0%";competitionAction.textContent=round.action}
+    function countdown(){competitionAction.disabled=true;let count=3;competitionAction.textContent=count;const timer=setInterval(()=>{count--;if(count>0){competitionAction.textContent=count}else{clearInterval(timer);competitionAction.textContent=competitionRounds[competitionRound].action;competitionAction.disabled=false;competitionActive=true;celebrate();speak("انطلق!")}},650)}
+    competitionAction.onclick=()=>{
+      if(!competitionActive&&competitionRound===0&&competitionProgress===0&&competitionAction.textContent.includes("ابدأ")){countdown();return}
+      if(!competitionActive){countdown();return}
+      const round=competitionRounds[competitionRound];
+      competitionProgress=Math.min(100,competitionProgress+round.points);
+      contestant.className="contestant "+round.className;
+      contestant.style.right=(12+competitionProgress*.76)+"%";
+      roundProgress.style.width=competitionProgress+"%";
+      setTimeout(()=>{if(competitionProgress<100)contestant.className="contestant"},750);
+      playFeedbackTone();
+      if(competitionProgress>=100){competitionActive=false;contestant.className="contestant";speak("أحسنت! انتهت الجولة");setTimeout(nextCompetitionRound,900)}
+    };
+    function nextCompetitionRound(){competitionRound++;if(competitionRound>=competitionRounds.length){finishCompetition();return}competitionProgress=0;resetRoundView();countdown()}
+    function finishCompetition(){const result=document.getElementById("competitionResult");document.getElementById("resultIcon").textContent="🏆";document.getElementById("resultText").textContent="رائع! أكملت الجري والقفز والتوازن بنجاح";result.classList.add("show");if(!competitionAwarded){competitionAwarded=true;stars++;document.getElementById("starCount").textContent=stars;localStorage.setItem("kidStars",stars)}celebrate();speak("مبروك! فزت في منافسة الحركة")}
+    document.getElementById("restartCompetition").onclick=()=>{document.getElementById("competitionResult").classList.remove("show");competitionRound=0;competitionProgress=0;competitionActive=false;competitionAwarded=false;competitionAction.disabled=false;competitionAction.textContent="ابدأ المسابقة ▶";resetRoundView()};
     const familyChallenges=["امشوا معًا لمدة عشرة دقائق","اصنعوا طبقًا ملونًا بالخضار والفواكه","اغسلوا الأيدي وفرشوا الأسنان معًا","اشربوا الماء وابحثوا عن مكان الظل","قموا بخمس حركات تمدد واحتفلوا!"];
     document.getElementById("familyBtn").onclick=()=>{const c=familyChallenges[Math.floor(Math.random()*familyChallenges.length)];speak(c);alert("تحدّي العائلة: "+c+" 🌟")};document.getElementById("dailyBtn").onclick=()=>{document.querySelector("#family").scrollIntoView({behavior:"smooth"});speak("اختر تحديًا واحدًا اليوم، وخذ وقتًا مع أسرتك")};
     let soundOn=localStorage.getItem("kidSound")!=="off";const soundBtn=document.getElementById("soundBtn");soundBtn.textContent=soundOn?"🔊":"🔇";soundBtn.setAttribute("aria-label",soundOn?"إيقاف الصوت":"تشغيل الصوت");soundBtn.setAttribute("title",soundOn?"إيقاف الصوت":"تشغيل الصوت");soundBtn.setAttribute("aria-pressed",String(soundOn));soundBtn.onclick=()=>{soundOn=!soundOn;localStorage.setItem("kidSound",soundOn?"on":"off");soundBtn.textContent=soundOn?"🔊":"🔇";soundBtn.setAttribute("aria-label",soundOn?"إيقاف الصوت":"تشغيل الصوت");soundBtn.setAttribute("title",soundOn?"إيقاف الصوت":"تشغيل الصوت");soundBtn.setAttribute("aria-pressed",String(soundOn));if(soundOn)speak("الصوت يعمل الآن");else if("speechSynthesis" in window)speechSynthesis.cancel()};
